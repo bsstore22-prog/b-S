@@ -182,5 +182,22 @@
     "tiktok": "",
     "x": "",
     "personalEmail": ""
+  },
+    "tms": {
+    "name": "TMS",
+    "job": "",
+    "image": "",
+    "videoType": "file",
+    "video": "videos/tms.mp4",
+    "phone": "",
+    "phone2": "",
+    "cv": "",
+    "whatsapp": "",
+    "instapay": "",
+    "facebook": "",
+    "instagram": "",
+    "tiktok": "",
+    "x": "",
+    "personalEmail": ""
   }
 }
