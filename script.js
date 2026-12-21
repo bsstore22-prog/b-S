@@ -36,6 +36,12 @@ const nameElement =
 const jobElement =
   document.getElementById("job");
 
+const videoContainer = 
+   document.getElementById("videoContainer");
+
+const profileVideo =
+   document.getElementById("profileVideo");
+
 const avatarElement =
   document.getElementById("avatar");
 
@@ -222,6 +228,15 @@ function renderProfile(profile) {
   */
   jobElement.textContent =
     profile.job || "";
+   // Profile Video
+if (profile.video) {
+  profileVideo.src = profile.video;
+  videoContainer.style.display = "block";
+} else {
+  profileVideo.removeAttribute("src");
+  profileVideo.load();
+  videoContainer.style.display = "none";
+}
 
   /*
     Profile image.
