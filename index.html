@@ -38,7 +38,10 @@
     <p id="job" class="job">
       Digital Profile
     </p>
-    <div class="video-container" id="videoContainer" style="display: none;">
+   <!-- Profile Video -->
+<div class="video-container" id="videoContainer" style="display: none;">
+
+  <!-- Uploaded MP4 video -->
   <video
     id="profileVideo"
     controls
@@ -47,6 +50,16 @@
   >
     Your browser does not support video playback.
   </video>
+
+  <!-- YouTube video -->
+  <iframe
+    id="youtubeVideo"
+    title="Customer profile video"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowfullscreen
+    style="display: none;"
+  ></iframe>
+
 </div>
 
     <!-- Social buttons -->
@@ -312,6 +325,7 @@
 <button id="personalEmailBtn" class="btn btn-personal-email" type="button">
   <span class="icon">📧</span>
   <span>Personal Email</span>
+  </button>
   <!-- Vodafone Cash -->
 <button id="vodafoneCashBtn" class="btn btn-vodafone" type="button">
   <span class="icon">💰</span>
