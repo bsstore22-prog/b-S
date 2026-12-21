@@ -42,6 +42,9 @@ const videoContainer =
 const profileVideo =
    document.getElementById("profileVideo");
 
+const youtubeVideo = 
+   document.getElementById("youtubeVideo");
+
 const avatarElement =
   document.getElementById("avatar");
 
@@ -228,15 +231,9 @@ function renderProfile(profile) {
   */
   jobElement.textContent =
     profile.job || "";
-   // Profile Video
-if (profile.video) {
-  profileVideo.src = profile.video;
-  videoContainer.style.display = "block";
-} else {
-  profileVideo.removeAttribute("src");
-  profileVideo.load();
-  videoContainer.style.display = "none";
-}
+   
+// Profile Video
+setupProfileVideo(profile);
 
   /*
     Profile image.
@@ -282,6 +279,98 @@ if (profile.video) {
       "InstaPay · Copy Username";
   }
 }
+
+/* ============================================================
+   PROFILE VIDEO
+============================================================ */
+
+function setupProfileVideo(profile) {
+
+  // Reset previous video
+  profileVideo.pause();
+  profileVideo.removeAttribute("src");
+  profileVideo.load();
+  profileVideo.style.display = "none";
+
+  youtubeVideo.removeAttribute("src");
+  youtubeVideo.style.display = "none";
+
+  videoContainer.style.display = "none";
+
+  if (!profile.video || !profile.videoType) {
+    return;
+  }
+
+  // Uploaded MP4 video
+  if (profile.videoType === "file") {
+    profileVideo.src = profile.video;
+    profileVideo.style.display = "block";
+    videoContainer.style.display = "block";
+    return;
+  }
+
+  // YouTube video
+  if (profile.videoType === "youtube") {
+
+    const embedUrl = getYouTubeEmbedUrl(profile.video);
+
+    if (!embedUrl) {
+      console.error("Invalid YouTube URL:", profile.video);
+      return;
+    }
+
+    youtubeVideo.src = embedUrl;
+    youtubeVideo.style.display = "block";
+    videoContainer.style.display = "block";
+  }
+}
+
+
+/* ============================================================
+   CONVERT YOUTUBE URL TO EMBED URL
+============================================================ */
+
+function getYouTubeEmbedUrl(url) {
+
+  try {
+    const parsedUrl = new URL(url);
+    let videoId = "";
+
+    if (
+      parsedUrl.hostname === "youtu.be" ||
+      parsedUrl.hostname === "www.youtu.be"
+    ) {
+      videoId = parsedUrl.pathname.slice(1).split("/")[0];
+
+    } else if (
+      parsedUrl.hostname === "youtube.com" ||
+      parsedUrl.hostname === "www.youtube.com" ||
+      parsedUrl.hostname === "m.youtube.com"
+    ) {
+
+      if (parsedUrl.pathname === "/watch") {
+        videoId = parsedUrl.searchParams.get("v");
+
+      } else if (parsedUrl.pathname.startsWith("/shorts/")) {
+        videoId = parsedUrl.pathname.split("/")[2];
+
+      } else if (parsedUrl.pathname.startsWith("/embed/")) {
+        videoId = parsedUrl.pathname.split("/")[2];
+      }
+    }
+
+    if (!videoId || !/^[a-zA-Z0-9_-]{11}$/.test(videoId)) {
+      return null;
+    }
+
+    return `https://www.youtube-nocookie.com/embed/${videoId}`;
+
+  } catch (error) {
+    return null;
+  }
+}
+
+
 
 /* ============================================================
    SETUP ALL BUTTONS
